@@ -1,0 +1,22 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\src\{{Context}}\{{Entity}}\Infrastructure\Persistence\DAOs;
+
+use Illuminate\Support\Facades\DB;
+
+final class {{Entity}}DAO
+{
+    /**
+     * Execute complex read-only queries for {{Entity}}.
+     * DAOs return arrays or generic DTOs, NEVER Domain Entities.
+     */
+    public function getPaginatedList(int $perPage = 15): array
+    {
+        return DB::table('{{entity_lower}}s')
+            // ->select('id', 'name', 'created_at')
+            ->paginate($perPage)
+            ->toArray();
+    }
+}

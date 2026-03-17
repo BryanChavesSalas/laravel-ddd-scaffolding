@@ -1,0 +1,22 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\src\{{Context}}\{{Entity}}\Application\UseCases;
+
+use App\src\{{Context}}\{{Entity}}\Domain\Contracts\{{Entity}}RepositoryInterface;
+use App\src\{{Context}}\{{Entity}}\Application\DTOs\{{Entity}}DTO;
+
+final class Create{{Entity}}UseCase
+{
+    public function __construct(
+        private readonly {{Entity}}RepositoryInterface $repository
+    ) {}
+
+    public function execute({{Entity}}DTO $dto): void
+    {
+        // 1. Validate DTO or map to Domain Value Objects
+        // 2. Instantiate Entity
+        // 3. Save via repository
+    }
+}

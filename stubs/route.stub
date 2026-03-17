@@ -1,0 +1,8 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+use App\src\{{Context}}\{{Entity}}\Presentation\Controllers\{{Entity}}Controller;
+
+Route::prefix('{{context_lower}}')->group(function () {
+    Route::apiResource('{{entity_lower}}s', {{Entity}}Controller::class);
+});

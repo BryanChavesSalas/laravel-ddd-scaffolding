@@ -1,0 +1,15 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\src\{{Context}}\{{Entity}}\Domain\Exceptions;
+
+use DomainException;
+
+final class {{Entity}}NotFoundException extends DomainException
+{
+    public function __construct(string $id)
+    {
+        parent::__construct("The {{Entity}} with ID {$id} was not found in the system.");
+    }
+}

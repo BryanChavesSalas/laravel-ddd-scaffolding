@@ -1,0 +1,21 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\src\{{Context}}\{{Entity}}\Presentation\Policies;
+
+use App\Models\User;
+
+final class {{Entity}}Policy
+{
+    public function view(User $user): bool
+    {
+        // return $user->hasPermissionTo('view_{{entity_lower}}');
+        return true;
+    }
+
+    public function create(User $user): bool
+    {
+        return true;
+    }
+}

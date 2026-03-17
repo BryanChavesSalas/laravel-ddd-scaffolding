@@ -1,0 +1,22 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\src\{{Context}}\{{Entity}}\Application\DTOs;
+
+final readonly class {{Entity}}DTO
+{
+    public function __construct(
+        // public string $name,
+    ) {}
+
+    /**
+     * Create a DTO instance from an array (e.g., from a FormRequest).
+     */
+    public static function fromArray(array $data): self
+    {
+        return new self(
+            // name: $data['name'],
+        );
+    }
+}

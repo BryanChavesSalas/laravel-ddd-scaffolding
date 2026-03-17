@@ -1,0 +1,18 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\src\{{Context}}\{{Entity}}\Domain\Entities;
+
+final class {{Entity}}
+{
+    // private string $id;
+
+    public function __construct()
+    {
+        // Constructor logic ensuring valid state
+    }
+
+    // Factory method for creation
+    // public static function create(...): self { ... }
+}

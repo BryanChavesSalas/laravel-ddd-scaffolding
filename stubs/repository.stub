@@ -1,0 +1,22 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\src\{{Context}}\{{Entity}}\Infrastructure\Persistence\Repositories;
+
+use App\src\{{Context}}\{{Entity}}\Domain\Contracts\{{Entity}}RepositoryInterface;
+use App\src\{{Context}}\{{Entity}}\Domain\Entities\{{Entity}};
+
+final class Eloquent{{Entity}}Repository implements {{Entity}}RepositoryInterface
+{
+    public function save({{Entity}} ${{entity_lower}}): void
+    {
+        // Map Domain Entity to Eloquent Model and save
+    }
+
+    public function findById(string $id): ?{{Entity}}
+    {
+        // Find via Eloquent Model and map back to Domain Entity
+        return null;
+    }
+}
