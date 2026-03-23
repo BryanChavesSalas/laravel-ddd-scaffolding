@@ -2,21 +2,29 @@
 
 declare(strict_types=1);
 
-namespace App\src\{{Context}}\{{Entity}}\Application\UseCases;
+namespace Src\{{Context}}\{{Entity}}\Application\UseCases;
 
-use App\src\{{Context}}\{{Entity}}\Domain\Contracts\{{Entity}}RepositoryInterface;
-use App\src\{{Context}}\{{Entity}}\Application\DTOs\{{Entity}}DTO;
+use Src\{{Context}}\{{Entity}}\Domain\Contracts\{{Entity}}RepositoryInterface;
+use Src\{{Context}}\{{Entity}}\Domain\Entities\{{Entity}};
+use Src\{{Context}}\{{Entity}}\Application\DTOs\{{Entity}}DTO;
 
-final class Create{{Entity}}UseCase
+final readonly class Create{{Entity}}UseCase
 {
     public function __construct(
-        private readonly {{Entity}}RepositoryInterface $repository
+        private {{Entity}}RepositoryInterface $repository
     ) {}
 
-    public function execute({{Entity}}DTO $dto): void
+    public function execute({{Entity}}DTO $dto): {{Entity}}
     {
-        // 1. Validate DTO or map to Domain Value Objects
-        // 2. Instantiate Entity
-        // 3. Save via repository
+        // 1. Convertir DTO a Entidad o Value Objects
+        $entity = new {{Entity}}(); 
+
+        // 2. Reglas de negocio (si aplican)
+
+        // 3. Persistir usando el puerto (interfaz)
+        $this->repository->save($entity);
+
+        // 4. Retornar entidad o disparar eventos
+        return $entity;
     }
 }

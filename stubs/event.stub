@@ -2,12 +2,13 @@
 
 declare(strict_types=1);
 
-namespace App\src\{{Context}}\{{Entity}}\Domain\Events;
+namespace Src\{{Context}}\{{Entity}}\Domain\Events;
+
+use Src\{{Context}}\{{Entity}}\Domain\Entities\{{Entity}};
 
 final readonly class {{Entity}}CreatedEvent
 {
     public function __construct(
-        public string ${{entity_lower}}Id,
-        public \DateTimeImmutable $occurredOn
+        public {{Entity}} ${{entity_lower}}
     ) {}
 }

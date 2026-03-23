@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace App\src\{{Context}}\{{Entity}}\Domain\Entities;
+namespace Src\{{Context}}\{{Entity}}\Domain\Entities;
 
 final class {{Entity}}
 {
-    // private string $id;
+    public function __construct(
+        private ?string $id = null
+        // Agrega aquí las propiedades puras del dominio
+    ) {}
 
-    public function __construct()
-    {
-        // Constructor logic ensuring valid state
+    public function getId(): ?string 
+    { 
+        return $this->id;
     }
-
-    // Factory method for creation
-    // public static function create(...): self { ... }
 }

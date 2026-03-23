@@ -2,17 +2,40 @@
 
 declare(strict_types=1);
 
-namespace App\src\{{Context}}\{{Entity}}\Presentation\Controllers;
+namespace Src\{{Context}}\{{Entity}}\Presentation\Controllers;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Request;
+use Src\{{Context}}\{{Entity}}\Presentation\Requests\{{Entity}}Request;
+use Src\{{Context}}\{{Entity}}\Application\UseCases\Create{{Entity}}UseCase;
+use Src\{{Context}}\{{Entity}}\Application\DTOs\{{Entity}}DTO;
+use Throwable;
 
 final class {{Entity}}Controller extends Controller
 {
-    public function store(Request $request): JsonResponse
+    public function __construct(
+        private readonly Create{{Entity}}UseCase $useCase
+    ) {}
+
+    public function __invoke({{Entity}}Request $request): JsonResponse
     {
-        // Extract data, pass to DTO, execute Use Case, return JsonResponse
-        return response()->json(['message' => '{{Entity}} processed successfully'], 201);
+        try {
+            // Mapear Request de Laravel a un DTO neutro
+            $dto = new {{Entity}}DTO(
+                // $request->validated('name')
+            );
+
+            $result = $this->useCase->execute($dto);
+
+            return response()->json([
+                'message' => '{{Entity}} creado con éxito.',
+                'data' => [
+                    'id' => $result->getId()
+                ]
+            ], 201);
+
+        } catch (Throwable $e) {
+            return response()->json(['error' => $e->getMessage()], 400);
+        }
     }
 }

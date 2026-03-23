@@ -2,23 +2,18 @@
 
 declare(strict_types=1);
 
-namespace App\src\{{Context}}\{{Entity}}\Presentation\Resources;
+namespace Src\{{Context}}\{{Entity}}\Presentation\Resources;
 
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 final class {{Entity}}Resource extends JsonResource
 {
-    /**
-     * Transform the resource into an array.
-     *
-     * @return array<string, mixed>
-     */
     public function toArray(Request $request): array
     {
         return [
-            // 'id' => $this->id,
-            // 'name' => $this->name,
+            // Asumiendo que se le pasa la Entidad pura o un array/DAO adaptado
+            // 'id' => $this->resource->getId(),
         ];
     }
 }

@@ -1,8 +1,14 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\src\{{Context}}\{{Entity}}\Presentation\Controllers\{{Entity}}Controller;
+use Src\{{Context}}\{{Entity}}\Presentation\Controllers\{{Entity}}Controller;
 
-Route::prefix('{{context_lower}}')->group(function () {
-    Route::apiResource('{{entity_lower}}s', {{Entity}}Controller::class);
+/*
+|--------------------------------------------------------------------------
+| {{Context}} / {{Entity}} Routes
+|--------------------------------------------------------------------------
+*/
+
+Route::prefix('api/v1/{{context_lower}}/{{entity_lower}}s')->group(function () {
+    Route::post('/', {{Entity}}Controller::class)->name('{{context_lower}}.{{entity_lower}}.store');
 });

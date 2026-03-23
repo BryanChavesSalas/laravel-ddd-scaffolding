@@ -2,21 +2,16 @@
 
 declare(strict_types=1);
 
-namespace App\src\{{Context}}\{{Entity}}\Infrastructure\Persistence\DAOs;
+namespace Src\{{Context}}\{{Entity}}\Infrastructure\Persistence\DAOs;
 
-use Illuminate\Support\Facades\DB;
+use Illuminate\Database\Eloquent\Model;
 
-final class {{Entity}}DAO
+final class {{Entity}}DAO extends Model
 {
-    /**
-     * Execute complex read-only queries for {{Entity}}.
-     * DAOs return arrays or generic DTOs, NEVER Domain Entities.
-     */
-    public function getPaginatedList(int $perPage = 15): array
-    {
-        return DB::table('{{entity_lower}}s')
-            // ->select('id', 'name', 'created_at')
-            ->paginate($perPage)
-            ->toArray();
-    }
+    protected $table = '{{entity_lower}}s';
+
+    protected $fillable = [
+        'id',
+        // Agregar columnas reales de la base de datos
+    ];
 }

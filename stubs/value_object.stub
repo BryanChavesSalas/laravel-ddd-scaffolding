@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\src\{{Context}}\{{Entity}}\Domain\ValueObjects;
+namespace Src\{{Context}}\{{Entity}}\Domain\ValueObjects;
 
 use InvalidArgumentException;
 
@@ -10,18 +10,13 @@ final readonly class {{Entity}}NameVO
 {
     public function __construct(public string $value)
     {
-        $this->ensureIsValid($value);
+        $this->validate($value);
     }
 
-    private function ensureIsValid(string $value): void
+    private function validate(string $value): void
     {
-        if (trim($value) === '') {
-            throw new InvalidArgumentException('The {{Entity}} name cannot be empty.');
+        if (empty(trim($value))) {
+            throw new InvalidArgumentException('El valor no puede estar vacío.');
         }
-    }
-
-    public function equals(self $other): bool
-    {
-        return $this->value === $other->value;
     }
 }

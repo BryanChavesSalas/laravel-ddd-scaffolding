@@ -2,12 +2,13 @@
 
 declare(strict_types=1);
 
-namespace App\src\{{Context}}\{{Entity}}\Domain\Contracts;
+namespace Src\{{Context}}\{{Entity}}\Domain\Contracts;
 
-use App\src\{{Context}}\{{Entity}}\Domain\Entities\{{Entity}};
+use Src\{{Context}}\{{Entity}}\Domain\Entities\{{Entity}};
 
 interface {{Entity}}RepositoryInterface
 {
     public function save({{Entity}} ${{entity_lower}}): void;
     public function findById(string $id): ?{{Entity}};
+    public function delete(string $id): void;
 }
